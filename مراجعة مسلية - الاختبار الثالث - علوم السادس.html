@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة مسلية لمحتوى الاختبار الثالث لمادة العلوم للصف السادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#6a3fb5;--purple2:#ede4fb;--teal:#0b9d92;--teal2:#dcf6f3;--orange:#f08a1c;--orange2:#fff0dc;
+  --pink:#e0457b;--pink2:#fde3ec;--blue:#2f7de1;--blue2:#e0eefd;--green:#3aa655;--green2:#e2f6e7;
+  --red:#d9344f;--yellow:#ffd23f;--ink:#2b2340;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh;
+  background:linear-gradient(160deg,#f3ecff 0%,#e3f7f4 50%,#fff3df 100%);background-attachment:fixed;line-height:1.6;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px 40px;}
+
+/* letterhead */
+.letter{text-align:right;font-weight:800;color:var(--purple);line-height:1.45;font-size:15px;padding:6px 4px 10px;}
+.letter div:first-child{font-size:17px;font-weight:900;}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#6a3fb5,#e0457b 60%,#f08a1c);color:#fff;border-radius:26px;padding:22px 18px;text-align:center;position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(106,63,181,.3);}
+.hero h1{font-size:clamp(22px,4.6vw,36px);font-weight:900;line-height:1.35;}
+.hero .by{display:inline-block;margin-top:10px;background:#fff;color:var(--purple);border-radius:30px;padding:3px 18px;font-weight:800;font-size:clamp(14px,2.6vw,18px);}
+.hero .float{position:absolute;font-size:30px;opacity:.9;animation:fl 4s ease-in-out infinite;}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+
+/* status bar */
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;border-radius:20px;padding:8px 14px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,.08);font-weight:800;}
+.bar .lvl{color:var(--purple);}
+.prog{flex:1;min-width:120px;height:12px;background:#eee;border-radius:10px;overflow:hidden;}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yellow),var(--orange));transition:width .5s;}
+.mini{background:var(--purple2);border:none;border-radius:14px;padding:4px 12px;font-weight:800;color:var(--purple);font-size:15px;}
+
+/* home grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.gcard{border:none;border-radius:24px;padding:18px 14px;color:#fff;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.15);transition:transform .15s;}
+.gcard:hover{transform:translateY(-4px) rotate(-1deg);}
+.gcard .ic{font-size:46px;display:block;}
+.gcard b{font-size:20px;display:block;margin:2px 0;font-weight:900;}
+.gcard small{display:block;font-size:14px;opacity:.95;font-weight:600;}
+.gcard .st{margin-top:6px;font-size:15px;background:rgba(255,255,255,.25);border-radius:12px;display:inline-block;padding:0 10px;}
+
+.panel{background:#fff;border-radius:26px;padding:18px 18px 22px;box-shadow:0 8px 22px rgba(0,0,0,.1);}
+.panel h2{font-size:24px;font-weight:900;color:var(--purple);}
+.panel p.sub{color:#6b5f86;font-weight:600;margin-bottom:8px;}
+.btn{border:none;border-radius:18px;background:var(--purple);color:#fff;padding:9px 20px;font-size:17px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.18);}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18);}
+.btn.alt{background:var(--teal);} .btn.warn{background:var(--orange);}
+.btn:disabled{opacity:.45;}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;justify-content:center;}
+.back{margin:14px 0 0;}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 10px;font-weight:800;}
+.stats span{background:var(--orange2);border-radius:14px;padding:2px 12px;}
+.pbar{height:10px;background:#eee;border-radius:8px;overflow:hidden;margin:6px 0 12px;}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));transition:width .4s;}
+
+/* question */
+.skill{display:inline-block;background:var(--purple);color:#fff;border-radius:14px;padding:0 12px;font-size:14px;font-weight:800;margin-bottom:4px;}
+.qtext{font-size:clamp(19px,3.6vw,26px);font-weight:800;background:var(--blue2);border:3px solid var(--blue);border-radius:20px;padding:14px 16px;margin:6px 0 12px;text-align:center;}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;}
+.opt{border:3px solid var(--purple);background:var(--purple2);color:var(--ink);border-radius:18px;padding:12px 10px;font-size:18px;font-weight:800;transition:.15s;}
+.opt:hover{background:#dccbf7;}
+.opt.good{background:var(--green);border-color:var(--green);color:#fff;animation:pop .4s;}
+.opt.bad{background:var(--red);border-color:var(--red);color:#fff;animation:shake .4s;}
+.opt[disabled]{cursor:default;}
+.fb{margin-top:12px;border-radius:18px;padding:10px 14px;font-weight:700;font-size:17px;}
+.fb.ok{background:var(--green2);border:2px solid var(--green);color:#1d6a33;}
+.fb.no{background:var(--pink2);border:2px solid var(--pink);color:#9c1f48;}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+/* classify */
+.item{font-size:clamp(22px,4.5vw,32px);font-weight:900;text-align:center;background:var(--orange2);border:4px dashed var(--orange);border-radius:24px;padding:22px 12px;margin:8px 0 14px;animation:pop .35s;}
+.cats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.cat{flex:1 1 140px;border:none;border-radius:18px;color:#fff;font-size:19px;font-weight:900;padding:14px 8px;box-shadow:0 5px 0 rgba(0,0,0,.2);}
+.cat:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.2);}
+
+/* memory */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+.mcard{perspective:700px;border:none;background:none;height:96px;position:relative;}
+.mcard .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:16px;font-weight:800;padding:4px;backface-visibility:hidden;transition:transform .4s;font-size:clamp(12px,2.6vw,17px);line-height:1.3;}
+.mcard .front{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;font-size:30px;}
+.mcard .back{background:#fff;border:3px solid var(--teal);transform:rotateY(180deg);color:var(--ink);}
+.mcard.flip .front{transform:rotateY(180deg);} .mcard.flip .back{transform:rotateY(0);}
+.mcard.done .back{background:var(--green2);border-color:var(--green);}
+@media(max-width:520px){.mgrid{grid-template-columns:repeat(3,1fr);}.mcard{height:88px;}}
+
+/* order */
+.slots{display:flex;flex-direction:column;gap:8px;margin:8px 0;}
+.slot{display:flex;gap:8px;align-items:center;background:#f6f2ff;border:3px dashed #c9b8ee;border-radius:16px;min-height:52px;padding:4px 8px;}
+.slot .n{background:var(--purple);color:#fff;border-radius:50%;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:900;}
+.chip{border:3px solid var(--blue);background:var(--blue2);border-radius:14px;padding:8px 12px;font-weight:800;font-size:17px;text-align:right;width:100%;}
+.chip.right{background:var(--green);border-color:var(--green);color:#fff;} .chip.wrong{background:var(--red);border-color:var(--red);color:#fff;}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:var(--teal2);border-radius:18px;min-height:60px;}
+.bank .chip{width:auto;flex:1 1 220px;}
+
+/* match */
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;}
+.mt .col{display:flex;flex-direction:column;gap:8px;}
+.mb{border:3px solid var(--blue);background:var(--blue2);border-radius:14px;padding:9px 8px;font-weight:800;font-size:16px;min-height:52px;}
+.mb.sel{background:var(--yellow);border-color:#d9a900;transform:scale(1.03);}
+.mb.ok{background:var(--green);border-color:var(--green);color:#fff;} .mb.err{animation:shake .4s;background:var(--pink2);border-color:var(--red);}
+.mb.right{background:var(--orange2);border-color:var(--orange);}
+
+.result{text-align:center;}
+.trophy{font-size:80px;animation:pop 1s infinite;}
+.bigstars{font-size:46px;letter-spacing:4px;}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:50;pointer-events:none;animation:fall 2.8s linear forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+.foot{text-align:center;color:#8a7fa3;font-weight:700;margin-top:22px;font-size:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="letter">
+    <div>مملكة البحرين</div>
+    <div>وزارة التربية والتعليم</div>
+    <div>مدرسة عالي الابتدائية للبنات</div>
+    <div>قسم العلوم</div>
+  </div>
+
+  <div class="hero">
+    <span class="float" style="top:8px;left:14px">🔬</span>
+    <span class="float" style="bottom:8px;left:60px;animation-delay:.8s">⚗️</span>
+    <span class="float" style="top:10px;right:16px;animation-delay:1.4s">🌍</span>
+    <h1>مراجعة مسلية لمحتوى الاختبار الثالث لمادة العلوم للصف السادس</h1>
+    <div class="by">إعداد المعلمة الأولى للعلوم: أ. فاطمة الجاسم</div>
+  </div>
+
+  <div class="bar">
+    <span>⭐ <b id="tot">0</b> / <span id="max">0</span></span>
+    <div class="prog"><i id="pg"></i></div>
+    <span class="lvl" id="lvl">🌱 مستكشفة مبتدئة</span>
+    <button class="mini" id="snd" title="الصوت">🔊</button>
+  </div>
+
+  <div id="view"></div>
+  <div class="foot">الملخص لا يغني عن الكتاب، فالكتاب هو المرجع الأساسي للطالبة 📘</div>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function L(s){return '<span dir="ltr">'+s+'</span>'}
+var state={best:{},sound:true,max:0};
+var ac=null;
+function beep(f,d,type,delay){
+  if(!state.sound)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    var o=ac.createOscillator(),g=ac.createGain();
+    o.type=type||'sine';o.frequency.value=f;
+    var t=ac.currentTime+(delay||0);
+    g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);
+  }catch(e){}
+}
+function sOk(){beep(660,.15);beep(880,.2,'sine',.12)}
+function sBad(){beep(220,.25,'sawtooth')}
+function sWin(){[523,659,784,1047].forEach(function(f,i){beep(f,.22,'triangle',i*.14)})}
+function confetti(){
+  var em=['🎉','⭐','✨','🎊','🌟','🧪','💧'];
+  for(var i=0;i<40;i++){
+    var s=document.createElement('span');s.className='conf';
+    s.textContent=em[Math.floor(Math.random()*em.length)];
+    s.style.left=Math.random()*100+'vw';s.style.animationDelay=(Math.random()*.8)+'s';
+    s.style.fontSize=(18+Math.random()*20)+'px';
+    document.body.appendChild(s);
+    (function(x){setTimeout(function(){x.remove()},3800)})(s);
+  }
+}
+function view(html){$('#view').innerHTML=html;window.scrollTo({top:0,behavior:'smooth'})}
+function backBtn(){return '<div class="row back"><button class="btn alt" onclick="home()">🏠 القائمة الرئيسية</button></div>'}
+function record(key,stars){state.best[key]=Math.max(state.best[key]||0,stars);updateBar()}
+function total(){var t=0;for(var k in state.best)t+=state.best[k];return t}
+function updateBar(){
+  var t=total();$('#tot').textContent=t;$('#max').textContent=state.max;
+  $('#pg').style.width=Math.min(100,t/state.max*100)+'%';
+  var r=t/state.max,l='🌱 مستكشفة مبتدئة';
+  if(r>=.9)l='👑 بطلة العلوم الأولى';else if(r>=.65)l='🌟 نجمة العلوم';else if(r>=.35)l='🔬 عالمة صغيرة';else if(r>=.12)l='🧪 مستكشفة نشيطة';
+  $('#lvl').textContent=l;
+}
+function starsOf(key){var s=state.best[key]||0;return s?('⭐'.repeat(s)+'☆'.repeat(3-s)):'☆☆☆'}
+function finish(key,title,msg,stars,replay){
+  record(key,stars);
+  view('<div class="panel result"><div class="trophy">'+(stars===3?'🏆':stars===2?'🥈':'🌟')+'</div><h2>'+title+'</h2><div class="bigstars">'+'⭐'.repeat(stars)+'☆'.repeat(3-stars)+'</div><p style="font-size:20px;font-weight:800;margin-top:8px">'+msg+'</p><div class="row"><button class="btn" id="again">🔁 العبي مرة أخرى</button><button class="btn alt" onclick="home()">🏠 القائمة الرئيسية</button></div></div>');
+  $('#again').onclick=replay;
+  if(stars>=2){confetti();sWin()}else{beep(440,.2)}
+}
+function pct(a,b){return b?a/b:0}
+function starsByAcc(a){return a>=.9?3:a>=.7?2:1}
+function praise(stars){return stars===3?'رائع جدًا يا بطلة! 🎉':stars===2?'أحسنتِ! قليل من المراجعة وتصلين للنجوم الثلاث 💪':'بداية جميلة! راجعي الملخص وحاولي مرة أخرى 📘'}
+
+/* ---------- DATA ---------- */
+var MEM=[
+ ['الهيليوم He','نفخ البالونات والمناطيد'],['الأرجون Ar','المصابيح الكهربائية'],['النيون Ne','لوحات الإعلانات'],
+ ['السيليكون Si','رقائق الحاسوب'],['NaCl','ملح الطعام'],['H₂O','الماء'],['CO₂','ثاني أكسيد الكربون'],
+ ['O₂','الأكسجين'],['H₂','الهيدروجين'],['الفريون','يحلل طبقة الأوزون'],['الكلور','يقتل البكتيريا في الماء'],
+ ['الحمض','يحول ورقة تباع الشمس الزرقاء إلى حمراء'],['القاعدة','ملمسها صابوني'],['تفاعل الاتحاد','A + B → AB'],
+ ['تفاعل التحلل','AB → A + B'],['البروم','اللافلز السائل'],['الصوديوم','Na'],['الذهب','Au'],['الحديد','Fe'],['النحاس','Cu']
+];
+
+var CLS=[
+ {id:'c1',icon:'🔥',name:'تغير كيميائي أم فيزيائي؟',cats:[['كيميائي','#e0457b'],['فيزيائي','#2f7de1']],items:[
+  ['احتراق الورق',0,'ينتج مادة جديدة'],['احتراق الفحم',0,'ينتج مادة جديدة'],['تحول شريحة التفاح إلى البني',0,'تغير اللون دليل على تغير كيميائي'],
+  ['تغير رائحة البيض عندما يفسد',0,'تغير الرائحة دليل كيميائي'],['الصدأ',0,'مادة جديدة تتكون'],['تصاعد غاز عند خلط مادتين',0,'دليل على تغير كيميائي'],
+  ['تكون راسب',0,'دليل على تغير كيميائي'],['ذوبان الملح في الماء',1,'لا تنتج مادة جديدة'],['ذوبان السكر في الماء',1,'لا تنتج مادة جديدة'],
+  ['تغير حالة المادة فقط',1,'تغير فيزيائي'],['تغير الشكل والحجم فقط',1,'لا تتغير الخواص']]},
+ {id:'c2',icon:'🍋',name:'حمض أم قاعدة أم متعادل؟',cats:[['حمض','#e0453f'],['متعادل','#3aa655'],['قاعدة','#5f4fc4']],items:[
+  ['عصير الليمون',0,'pH = 2'],['الطماطم',0,'pH = 4'],['الحليب',0,'pH = 6'],['الخل',0,'من الأحماض'],
+  ['السائل في بطارية السيارة',0,'حمض الكبريتيك'],['الماء المقطر',1,'pH = 7'],['الصابون',2,'pH = 9، ملمسه زلق'],
+  ['المنظفات المنزلية',2,'pH = 11'],['الأمونيا',2,'pH = 13']]},
+ {id:'c3',icon:'♻️',name:'مورد متجدد أم غير متجدد؟',cats:[['متجدد','#3aa655'],['غير متجدد','#f08a1c']],items:[
+  ['الشمس',0,''],['الماء',0,''],['الهواء',0,''],['الرياح',0,'طاقة بديلة نظيفة'],
+  ['الفحم',1,'وقود أحفوري'],['الغاز الطبيعي',1,'وقود أحفوري'],['النفط',1,'وقود أحفوري'],['المعادن',1,'لا تتجدد']]},
+ {id:'c4',icon:'⚡',name:'تفاعل طارد أم ماص للطاقة؟',cats:[['طارد للطاقة','#e0453f'],['ماص للطاقة','#2f7de1']],items:[
+  ['احتراق الشمعة',0,'ينتج طاقة وحرارة'],['المشعل الكهربائي في اللحام',0,'ينتج طاقة'],
+  ['عملية البناء الضوئي',1,'تحتاج مصدر طاقة'],['عملية هضم الطعام',1,'تحتاج مصدر طاقة'],['تفكك كربونات الكالسيوم',1,'تفاعل تحلل يحتاج طاقة']]},
+ {id:'c5',icon:'🧲',name:'أي نوع من العناصر؟',cats:[['فلز','#c9a000'],['لافلز','#2f7de1'],['شبه فلز','#3aa655'],['غاز نبيل','#6a3fb5'],['هالوجين','#e0457b']],items:[
+  ['الصوديوم Na',0,'فلز قلوي'],['الذهب Au',0,'فلز انتقالي'],['الحديد Fe',0,'فلز انتقالي'],['الكالسيوم Ca',0,'فلز قلوي ترابي'],
+  ['الأكسجين O',1,'لافلز'],['الكربون C',1,'لافلز'],['النيتروجين N',1,'لافلز'],
+  ['السيليكون Si',2,'شبه موصل'],['البورون B',2,'شبه فلز'],
+  ['الهيليوم He',3,'لا يتفاعل'],['النيون Ne',3,'لا يتفاعل'],['الأرجون Ar',3,'لا يتفاعل'],
+  ['الفلور F',4,'هالوجين'],['الكلور Cl',4,'يكوّن ملح الطعام مع الصوديوم']]},
+ {id:'c6',icon:'💧',name:'ماء عذب أم ماء مالح؟',cats:[['ماء عذب','#2f7de1'],['ماء مالح','#0b9d92']],items:[
+  ['البحار',1,''],['المحيطات',1,''],['الينابيع',0,''],['الأنهار',0,''],['البحيرات',0,''],['البرك',0,''],
+  ['الآبار الارتوازية',0,''],['الثلوج',0,''],['المياه الجوفية',0,''],['السدود (الخزانات الاصطناعية)',0,'']]},
+ {id:'c7',icon:'🏭',name:'تلوث هواء أم تلوث ماء؟',cats:[['تلوث الهواء','#8a7fa3'],['تلوث الماء','#2f7de1']],items:[
+  ['محطات توليد الكهرباء',0,''],['وسائل النقل',0,''],['الاندفاعات البركانية',0,'مصدر طبيعي'],['الضباب الدخاني',0,''],
+  ['مركبات الفريون',0,'تحلل طبقة الأوزون'],['تسرب النفط إلى البحار',1,''],['تسرب مياه الصرف الصحي',1,''],
+  ['غسيل خزانات وقود السفن بماء المحيط',1,''],['كيماويات المزارع تتسرب إلى المياه الجوفية',1,'']]}
+];
+
+var QUIZ=[
+ {q:'أي مما يلي ليس تغيرًا كيميائيًا؟',o:['احتراق الورق','تحول شريحة التفاح إلى البني','تغير رائحة البيض الفاسد','ذوبان الملح في الماء'],a:3,w:'ذوبان الملح تغير فيزيائي'},
+ {q:'أي العناصر النبيلة التالية يستخدم في المناطيد؟',o:['الأرجون','النيون','الهيليوم','الكريبتون'],a:2,w:'الهيليوم يستخدم في نفخ البالونات والمناطيد'},
+ {q:'لماذا يستخدم السيليكون في صناعة شرائح الحاسوب؟',o:['موصل جيد للحرارة','قاسٍ','نشط','شبه موصل للكهرباء'],a:3,w:'أشباه الفلزات شبه موصلة للكهرباء'},
+ {q:'ماذا يحدث عندما يوضع الحمض والقاعدة معًا؟',o:['لا يتفاعلان','ينتجان ملحًا وماءً','يصبح الحمض أقوى','تصبح القاعدة أقوى'],a:1,w:'تفاعل التعادل ينتج ملحًا وماءً'},
+ {q:'أي مما يأتي ليس من القواعد الثلاث للمحافظة على البيئة؟',o:['الترشيد','التكرير','التدوير','إعادة الاستخدام'],a:1,w:'القواعد الثلاث: الترشيد، إعادة الاستخدام، التدوير'},
+ {q:'أي المواد التالية أقوى حامضية؟',o:['الليمون (2)','الطماطم (4)','الحليب (6)','الماء المقطر (7)'],a:0,w:'كلما اقترب الرقم من 0 زادت الحامضية'},
+ {q:'أي المواد التالية أقوى قاعدية؟',o:['الصابون (9)','المنظفات (11)','الأمونيا (13)','الماء المقطر (7)'],a:2,w:'كلما اقترب الرقم من 14 زادت القاعدية'},
+ {q:'ما المادة المتعادلة في مقياس pH؟',o:['الليمون','الحليب','الماء المقطر','الصابون'],a:2,w:'الماء المقطر رقمه 7'},
+ {q:'أي مادة تحول ورقة تباع الشمس الزرقاء إلى حمراء؟',o:['الحمض','القاعدة','الملح','الماء المقطر'],a:0,w:'الأحماض تحول الزرقاء إلى حمراء'},
+ {q:'لماذا تعد الفلزات القلوية غير آمنة عند التعامل معها؟',o:['لأنها ثقيلة','لأنها نشطة جدًا وتتفاعل بسهولة','لأنها لا توصل الكهرباء','لأنها غازات'],a:1,w:'نشاطها الشديد يجعلها خطرة'},
+ {q:'ما أثر مركبات الفريون على طبقة الأوزون؟',o:['تقويها','لا تؤثر','تحللها وتستهلكها','تكوّنها'],a:2,w:'لذلك يمنع استعمال الفريون في الصناعات'},
+ {q:'مم تحمي طبقة الأوزون كوكب الأرض؟',o:['الأمطار الحمضية','الأشعة فوق البنفسجية','الرياح','الغبار'],a:1,w:'تزداد فرص سرطان الجلد إذا تآكلت'},
+ {q:'أي مما يلي مصدر للماء المالح؟',o:['الينابيع','الأنهار','البحار','الآبار الارتوازية'],a:2,w:'البحار والمحيطات مصدر الماء المالح'},
+ {q:'أي تفاعل تدل صيغته على أن مركبًا معقدًا يتفكك إلى مواد أبسط؟',o:['الاتحاد','التحلل','الإحلال','التعادل'],a:1,w:'AB → A + B'},
+ {q:'أي مما يلي ليس من عوامل زيادة سرعة التفاعل؟',o:['درجة الحرارة','التركيز','الضغط','لون المادة'],a:3,w:'العوامل: الحرارة، التركيز، الضغط، مساحة السطح'},
+ {q:'ما الصيغة الكيميائية للماء؟',o:['CO₂','O₂','H₂','H₂O'],a:3,w:'ذرتا هيدروجين وذرة أكسجين'},
+ {q:'ما اسم المركب CO₂؟',o:['أول أكسيد الكربون','ثاني أكسيد الكربون','الأكسجين','الهيدروجين'],a:1,w:'تأخذه النباتات في البناء الضوئي'},
+ {q:'أي مما يلي تفاعل طارد للطاقة؟',o:['احتراق الشمعة','البناء الضوئي','هضم الطعام','تفكك كربونات الكالسيوم'],a:0,w:'الطارد ينتج طاقة أو حرارة'},
+ {q:'أي مما يلي تفاعل ماص للطاقة؟',o:['احتراق الشمعة','المشعل الكهربائي','البناء الضوئي','احتراق الفحم'],a:2,w:'الماص يحتاج مصدر طاقة حتى النهاية'},
+ {q:'الكتلة الحيوية هي الطاقة المستخلصة من...',o:['باطن الأرض','أشعة الشمس','فضلات النباتات والحيوانات','المياه الجارية'],a:2,w:'تعالج لإنتاج الكحول'},
+ {q:'مصدر الطاقة الحرارية الجوفية هو...',o:['الشمس','الرياح','باطن الأرض','الماء الجاري'],a:2,w:'تستخدم لتوليد الكهرباء والتدفئة'},
+ {q:'إذا كان غاز لا يتفاعل مع أي مادة أخرى فهو من...',o:['الهالوجينات','الغازات النبيلة','الفلزات القلوية','أشباه الفلزات'],a:1,w:'الغازات النبيلة لا تتفاعل في الظروف الطبيعية'},
+ {q:'ما العنصر اللافلزي الوحيد الذي يوجد في الحالة السائلة؟',o:['البروم','الكلور','الفلور','الأكسجين'],a:0,w:'معظم اللافلزات غازية أو صلبة هشة'},
+ {q:'ما الاسم الكيميائي لملح الطعام؟',o:['كلوريد الصوديوم','كبريتات الباريوم','بروميد الفضة','كبريتات الماغنيسيوم'],a:0,w:'ينتج من ارتباط الكلور بالصوديوم'},
+ {q:'أي مما يلي من أضرار الضباب الدخاني؟',o:['تحسين الرؤية','تهيج العيون','زيادة الأكسجين','تنقية الهواء'],a:1,w:'ومشاكل في الجهاز التنفسي'},
+ {q:'أين تقع اللافلزات في الجدول الدوري؟',o:['الجانب الأيسر','الجانب الأيمن','الوسط فقط','تحت الهيدروجين'],a:1,w:'الفلزات في الجانب الأيسر'},
+ {q:'ما رمز عنصر الصوديوم؟',o:['So','Na','Sd','S'],a:1,w:'Na'},
+ {q:'يقيس مقياس الرقم الهيدروجيني pH قوة...',o:['الحرارة','الضوء','الحمض والقاعدة','الضغط'],a:2,w:'مرقم من 0 إلى 14'},
+ {q:'أي مما يلي مورد غير متجدد؟',o:['الشمس','الهواء','النفط','الماء'],a:2,w:'الوقود الأحفوري والمعادن غير متجددة'},
+ {q:'ما دور الرمل والحصى في تنقية المياه؟',o:['قتل البكتيريا','ترشيح الكتل الصغيرة والشوائب','تحسين الطعم','إضافة الفلور'],a:1,w:'يرشحان الكتل الصغيرة'},
+ {q:'ماذا يضاف إلى الماء في المرحلة الأخيرة من التنقية؟',o:['الرمل','الحصى','الكلور','الهواء'],a:2,w:'لقتل البكتيريا، وأحيانًا الفلور لحماية الأسنان'}
+];
+
+var TF=[
+ ['ذوبان السكر في الماء تغير كيميائي.',false,'إنه تغير فيزيائي لأنه لا ينتج مادة جديدة'],
+ ['احتراق الفحم تغير كيميائي.',true,'ينتج عنه مادة جديدة'],
+ ['الرابطة الكيميائية هي القوة التي تربط الذرات معًا.',true,''],
+ ['أعداد الذرات في المعادلة الكيميائية متساوية في المتفاعلات والنواتج.',true,''],
+ ['المواد الناتجة تكون عند ذيل السهم في المعادلة.',false,'المتفاعلة عند الذيل والناتجة عند رأس السهم'],
+ ['زيادة درجة الحرارة تزيد سرعة التفاعل الكيميائي.',true,''],
+ ['التفاعلات الماصة للطاقة تستمر حتى بعد توقف مصدر الطاقة.',false,'يتوقف التفاعل فورًا عند توقف مصدر الطاقة'],
+ ['الفلزات القلوية توجد منفردة في الطبيعة.',false,'لأنها نشطة جدًا تكوّن مركبات بسهولة'],
+ ['الفلزات موصلة جيدة للحرارة والكهرباء.',true,''],
+ ['الغازات النبيلة تتفاعل بسهولة مع العناصر الأخرى.',false,'لا تتفاعل في الظروف الطبيعية'],
+ ['الهيدروجين يعد فلزًا قلويًا.',false,'الهيدروجين لا يعد فلزًا'],
+ ['الأحماض ذات طعم مر وملمس صابوني.',false,'هذه صفات القواعد، والأحماض طعمها لاذع'],
+ ['القواعد تحول ورقة تباع الشمس الحمراء إلى زرقاء.',true,''],
+ ['الماء المقطر رقمه الهيدروجيني 7 وهو متعادل.',true,''],
+ ['تفاعل الحمض مع القاعدة ينتج ملحًا وماءً.',true,'ويسمى تفاعل التعادل'],
+ ['محاليل الأملاح موصلة للتيار الكهربائي.',true,''],
+ ['يغطي الماء نحو 70% من سطح الأرض.',true,''],
+ ['معظم الماء العذب المستعمل يأتي من الينابيع فقط.',false,'معظمه يأتي من المياه الجارية'],
+ ['تبنى المباني قرب الأنهار لاستعمال مياهها.',true,''],
+ ['البركان من المصادر الطبيعية لتلوث الهواء.',true,'مثل بركان أيسلندا 2010م'],
+ ['طبقة الأوزون تحمينا من الأشعة فوق البنفسجية.',true,''],
+ ['الفريون يحمي طبقة الأوزون.',false,'الفريون يحللها ويستهلكها'],
+ ['الشمس والماء والهواء موارد متجددة.',true,''],
+ ['الوقود الأحفوري مورد متجدد.',false,'الفحم والغاز والنفط غير متجددة'],
+ ['خلايا الطاقة الشمسية تحول أشعة الشمس إلى كهرباء.',true,''],
+ ['التدوير يعني استعمال المواد بطرق جديدة.',true,''],
+ ['يضاف الكلور في تنقية المياه لتحسين الطعم فقط.',false,'يضاف الكلور لقتل البكتيريا']
+];
+
+var RID=[
+ {q:'أنا غاز نبيل، أنفخ البالونات والمناطيد. من أنا؟',o:['الأرجون','النيون','الهيليوم','الفلور'],a:2},
+ {q:'أنا غاز نبيل، أضيء المصابيح الكهربائية. من أنا؟',o:['الأرجون','الهيليوم','الكلور','الأكسجين'],a:0},
+ {q:'أنا غاز نبيل، أصنع الألوان اللامعة في لوحات الإعلانات. من أنا؟',o:['النيون','الهيليوم','الأرجون','النيتروجين'],a:0},
+ {q:'أنا شبه فلز، أصنع رقائق الحاسوب. من أنا؟',o:['البورون','السيليكون','الذهب','الكربون'],a:1},
+ {q:'أنا هالوجين نشط، أرتبط مع الصوديوم لأكوّن ملح الطعام. من أنا؟',o:['الفلور','الكلور','الأكسجين','البروم'],a:1},
+ {q:'أنا اللافلز الوحيد السائل عند درجة حرارة الغرفة. من أنا؟',o:['الكربون','البروم','الهيليوم','النيتروجين'],a:1},
+ {q:'أنا ورق يتغير لونه بوجود الحمض أو القاعدة. من أنا؟',o:['ورقة تباع الشمس','ورقة الكتاب','ورق الألمنيوم','ورق الصحف'],a:0},
+ {q:'أنا مركب أضر بطبقة الأوزون وأستخدم في المكيفات والثلاجات. من أنا؟',o:['الكلور','الفريون','الأكسجين','الأمونيا'],a:1},
+ {q:'أنا سحابة عملاقة شبه صفراء تخيم فوق المدينة. من أنا؟',o:['الضباب الدخاني','الغيوم','الندى','الرذاذ'],a:0},
+ {q:'أنا فلز نشط لين لا أوجد منفردًا في الطبيعة. من أنا؟',o:['الذهب','الحديد','الصوديوم','النحاس'],a:2},
+ {q:'أنا طاقة تنتج عن حركة الرياح وأدير المراوح. من أنا؟',o:['الكتلة الحيوية','طاقة الرياح','الطاقة الجوفية','الطاقة الكهرومائية'],a:1},
+ {q:'أنا تفاعل يحدث عندما تتبادل العناصر أماكنها. من أنا؟',o:['الاتحاد','التحلل','الإحلال','التعادل'],a:2}
+];
+
+
+var THINK=[
+ {s:'🧩 حل مشكلات',q:'سكبت سلمى خلًا على قطعة فلز فتصاعدت فقاعات غاز. ماذا تستنتج؟',o:['الخل قاعدة وحدث تغير فيزيائي','الخل حمض تفاعل مع الفلز وتكوّن غاز الهيدروجين','الخل مادة متعادلة','لم يحدث أي تفاعل'],a:1,w:'الأحماض تتفاعل مع الفلزات مكوّنة غاز الهيدروجين، وتصاعد الغاز دليل على تغير كيميائي'},
+ {s:'⚖️ تفكير ناقد',q:'قالت منى: «ذاب السكر في الماء واختفى، إذن تكونت مادة جديدة». ما الرد العلمي الأدق؟',o:['كلامك صحيح لأن السكر اختفى','كلامك خاطئ، فالذوبان تغير فيزيائي لا يغيّر خواص السكر ولا تركيبه الكيميائي','كلامك صحيح لأن الماء تغير لونه','كلامك خاطئ لأن الذوبان تفاعل ماص للطاقة'],a:1,w:'التغير الفيزيائي لا تنتج عنه مادة جديدة'},
+ {s:'🔍 تحليل',q:'لاحظت أن تفاعلًا يتوقف فورًا عندما يُبعد مصدر الحرارة عنه. ما نوعه؟',o:['طارد للطاقة','ماص للطاقة','تفاعل تعادل','تفاعل لا يحتاج طاقة'],a:1,w:'التفاعل الماص يحتاج مصدر طاقة من البداية حتى النهاية'},
+ {s:'🛠️ تطبيق',q:'وُضعت ورقة تباع الشمس الزرقاء في سائل رقمه الهيدروجيني 3. ماذا يحدث لها؟',o:['تبقى زرقاء','تتحول إلى حمراء','تتحول إلى خضراء','تختفي'],a:1,w:'الرقم أقل من 7 فهو حمض، والأحماض تحول الزرقاء إلى حمراء'},
+ {s:'🧩 حل مشكلات',q:'تريدين إذابة السكر في الماء بأسرع وقت. أي الخيارات أفضل حسب عوامل سرعة التفاعل؟',o:['مكعب سكر كبير','سكر مطحون ناعم','سكر بارد دون تحريك','ترك المكعب ساكنًا'],a:1,w:'كلما زادت مساحة السطح كان التفاعل أسرع'},
+ {s:'⚖️ تقويم',q:'أي اقتراح هو الأفضل لتقليل تلوث الهواء في مدينتك؟',o:['بناء مصانع جديدة وسط الأحياء السكنية','تقليل استخدام السيارات وصيانتها دوريًا وزراعة الأشجار','استخدام ثلاجات فيها الفريون','حرق النفايات في الشوارع'],a:1,w:'هذه إجراءات مذكورة للتقليل من تلوث الهواء'},
+ {s:'🔍 تحليل',q:'لماذا تكون المياه الجوفية أكثر فائدة إذا كانت قريبة من سطح الأرض؟',o:['لأنها أكثر ملوحة','لأنه يسهل ضخها عبر البئر الارتوازية بأقل التكاليف','لأنها لا تتلوث أبدًا','لأنها تتحول إلى بخار'],a:1,w:'القرب من السطح يسهّل ضخها ويقلل التكلفة'},
+ {s:'🔮 استنتاج',q:'غاز يستخدم لإنتاج ألوان لامعة في لوحات الإعلانات ولا يتفاعل مع المواد الأخرى. إلى أي مجموعة ينتمي؟',o:['الفلزات القلوية','الهالوجينات','الغازات النبيلة','أشباه الفلزات'],a:2,w:'النيون من الغازات النبيلة التي لا تتفاعل'},
+ {s:'⚖️ تفكير ناقد',q:'قال أحمد: «يمكنني تمييز الحمض عن القاعدة بتذوق السائل». لماذا هذا الادعاء غير صحيح علميًا؟',o:['لأن الأحماض بلا طعم','لأن بعض الأحماض سامة أو حارقة فالتذوق خطر','لأن القواعد لا طعم لها','لأن التذوق يغير pH'],a:1,w:'نستخدم الكواشف مثل ورق تباع الشمس بدل التذوق'},
+ {s:'🔍 تحليل بيانات',q:'جدول فيه: المادة (س) pH = 3، (ص) pH = 7، (ع) pH = 12. أي العبارات صحيحة؟',o:['(ع) أقوى قاعدية و(ص) متعادلة','(س) قاعدة و(ع) حمض','(ص) أقوى حامضية','(س) متعادلة'],a:0,w:'أقل من 7 حمض، 7 متعادل، أكثر من 7 قاعدة'},
+ {s:'🧩 حل مشكلات',q:'في المعادلة 2H₂ + O₂ → 2H₂O، كم ذرة هيدروجين في المتفاعلات وكم في النواتج؟',o:['4 و4','2 و4','4 و2','2 و2'],a:0,w:'أعداد الذرات متساوية في المتفاعلات والنواتج'},
+ {s:'🔮 استنتاج',q:'عنصر لامع يوصل الكهرباء ويثنى بسهولة ولين جدًا ونشط جدًا ولا يوجد منفردًا في الطبيعة. ما نوعه؟',o:['فلز قلوي','غاز نبيل','لافلز','شبه فلز'],a:0,w:'صفات الفلزات القلوية'},
+ {s:'⚖️ تقويم',q:'أي مصدر طاقة بديل أنسب لتوليد الكهرباء في منطقة كثيرة الشمس مع أقل تلوث؟',o:['الفحم','النفط','الخلايا الشمسية','الغاز الطبيعي'],a:2,w:'الخلايا الشمسية تحول أشعة الشمس إلى كهرباء دون وقود'},
+ {s:'⚖️ تفكير ناقد',q:'أي مما يلي لا يكفي وحده دليلًا على حدوث تغير كيميائي؟',o:['تصاعد غاز','تكون راسب','تغير الشكل فقط','انطلاق الضوء والحرارة'],a:2,w:'تغير الشكل يحدث في التغير الفيزيائي أيضًا'},
+ {s:'🧩 حل مشكلات',q:'بعد أن ترسبت الكتل الكبيرة في محطة التنقية بقيت كتل صغيرة عالقة. أي خطوة تزيلها؟',o:['إضافة الكلور','تمرير الماء عبر الحصى والرمل','ضخ الهواء','إضافة الفلور'],a:1,w:'الحصى والرمل يرشحان الكتل الصغيرة'},
+ {s:'🔮 استنتاج',q:'ماذا نتوقع أن يحدث إذا زادت مركبات الفريون في الغلاف الجوي؟',o:['تقوى طبقة الأوزون','تقل الأشعة فوق البنفسجية الواصلة','تزداد الأشعة فوق البنفسجية وفرص سرطان الجلد','لا شيء'],a:2,w:'الفريون يحلل الأوزون فتصل أشعة أكثر'},
+ {s:'🛠️ تطبيق',q:'خلطنا حمض الهيدروكلوريك مع هيدروكسيد الصوديوم. ما الناتج؟',o:['ملح الطعام وماء','حمض أقوى','غاز الهيدروجين فقط','قاعدة أقوى'],a:0,w:'تفاعل التعادل ينتج ملحًا وماءً'},
+ {s:'⚖️ تقويم',q:'أي سلوك يعد من ترشيد استهلاك الماء؟',o:['ترك الصنبور مفتوحًا أثناء غسل الأسنان','إصلاح الصنابير التالفة وفتحها عند الاستخدام فقط','إطالة وقت الاستحمام','ري الحديقة وقت الظهيرة'],a:1,w:'من قواعد الترشيد المذكورة'},
+ {s:'🔍 تحليل',q:'ما الفرق الجوهري بين التفاعل الطارد والماص للطاقة؟',o:['الطارد ينتج طاقة والماص يحتاج مصدر طاقة','الطارد يحتاج طاقة والماص ينتجها','لا فرق بينهما','الطارد لا يحدث في الطبيعة'],a:0,w:'مثل احتراق الشمعة (طارد) والبناء الضوئي (ماص)'},
+ {s:'🔍 تحليل',q:'أي عنصر يصلح لصناعة رقائق الحاسوب ولماذا؟',o:['الذهب لأنه لامع','السيليكون لأنه شبه موصل للكهرباء','الصوديوم لأنه نشط','الأرجون لأنه غاز'],a:1,w:'أشباه الفلزات تجمع بين خصائص الفلزات واللافلزات'}
+];
+
+var ORD=[
+ {id:'o1',icon:'🚰',name:'خطوات تنقية المياه',sub:'رتّبي المراحل من الأولى إلى الأخيرة',items:[
+  'تحول المعالجة الكيميائية الشوائب إلى كتل كبيرة تترسب في القاع',
+  'تمرر المياه عبر طبقات الحصى والرمل لترشيح الكتل الصغيرة',
+  'يضخ الهواء عبر الماء لتحسين طعمه',
+  'يضاف الكلور لقتل البكتيريا وأحيانًا الفلور']},
+ {id:'o2',icon:'🌈',name:'مقياس pH',sub:'رتّبي من الأكثر حامضية إلى الأكثر قاعدية',items:[
+  'الليمون (2)','الطماطم (4)','الحليب (6)','الماء المقطر (7)','الصابون (9)','المنظفات المنزلية (11)','الأمونيا (13)']},
+ {id:'o3',icon:'🌊',name:'توزيع الماء على الأرض',sub:'رتّبي من الأكثر كمية إلى الأقل',items:[
+  'البحار والمحيطات (97%)','ماء عذب متجمد: ثلوج وجليد (2.3%)','ماء عذب جارٍ وجوفي (0.6%)','بخار الماء (0.1%)']}
+];
+
+var MAT=[
+ {id:'m1',icon:'🔋',name:'المصادر البديلة للطاقة',sub:'وصّلي كل مصدر بتعريفه',pairs:[
+  ['الطاقة الحرارية','الطاقة التي مصدرها باطن الأرض'],['الكتلة الحيوية','الطاقة المستخلصة من فضلات النباتات والحيوانات'],
+  ['الطاقة الكهرومائية','تحويل قوة المياه الجارية إلى كهرباء بتدوير التوربينات'],['الطاقة الشمسية','تحويل أشعة الشمس إلى كهرباء بالخلايا الشمسية'],
+  ['طاقة الرياح','حركة الرياح تحرك مراوح لإنتاج الكهرباء']]},
+ {id:'m2',icon:'🔤',name:'العناصر ورموزها',sub:'وصّلي اسم العنصر برمزه',pairs:[
+  ['الصوديوم','Na'],['الليثيوم','Li'],['البوتاسيوم','K'],['الكالسيوم','Ca'],['الماغنسيوم','Mg'],['الذهب','Au'],['النحاس','Cu'],['الحديد','Fe']]},
+ {id:'m3',icon:'🛠️',name:'استخدامات ومعلومات',sub:'وصّلي كل عنصر أو مادة بما يناسبها',pairs:[
+  ['الأرجون','المصابيح الكهربائية'],['النيون','لوحات الإعلانات'],['الهيليوم','نفخ البالونات والمناطيد'],['السيليكون','رقائق الحاسوب'],
+  ['الكلور مع الصوديوم','ملح الطعام'],['الفريون','تآكل طبقة الأوزون'],['حمض الهيدروكلوريك','تفرزه المعدة لتحليل الطعام']]},
+ {id:'m4',icon:'🔀',name:'أنواع التفاعلات وعوامل السرعة',sub:'وصّلي كل مفهوم بما يناسبه',pairs:[
+  ['تفاعل الاتحاد','A + B → AB'],['تفاعل التحلل','AB → A + B'],['تفاعل الإحلال','AB + CD → AC + CB'],
+  ['تفاعل التعادل','حمض + قاعدة ← ملح + ماء'],['عوامل السرعة','الحرارة والتركيز والضغط ومساحة السطح']]}
+];
+
+/* ---------- HOME ---------- */
+var GAMES=[
+ {id:'mem',icon:'🧩',name:'بطاقات الذاكرة',desc:'اعثري على كل مصطلح مع ما يناسبه',color:'#6a3fb5',keys:['mem'],go:function(){memory()}},
+ {id:'cls',icon:'🗂️',name:'لعبة التصنيف',desc:'صنّفي بسرعة في 7 مجموعات',color:'#e0457b',keys:CLS.map(function(c){return c.id}),go:function(){clsMenu()}},
+ {id:'quiz',icon:'🏆',name:'تحدي الأسئلة',desc:'10 أسئلة اختيار من متعدد',color:'#2f7de1',keys:['quiz'],go:function(){quiz()}},
+ {id:'think',icon:'🧠',name:'تحدي التفكير',desc:'حل مشكلات وتفكير ناقد واستنتاج',color:'#8e44ad',keys:['think'],go:function(){think()}},
+ {id:'tf',icon:'✅',name:'صح أم خطأ؟',desc:'12 عبارة سريعة',color:'#3aa655',keys:['tf'],go:function(){tf()}},
+ {id:'rid',icon:'🕵️',name:'من أنا؟',desc:'خمّني العنصر أو المفهوم',color:'#f08a1c',keys:['rid'],go:function(){riddle()}},
+ {id:'ord',icon:'🔢',name:'رتّبيها',desc:'رتّبي الخطوات والقيم',color:'#0b9d92',keys:ORD.map(function(c){return c.id}),go:function(){ordMenu()}},
+ {id:'mat',icon:'🔗',name:'وصّلي',desc:'وصّلي كل مفهوم بما يناسبه',color:'#c9a000',keys:MAT.map(function(c){return c.id}),go:function(){matMenu()}}
+];
+state.max=GAMES.reduce(function(a,g){return a+g.keys.length*3},0);
+
+function home(){
+  var h='<div class="grid">';
+  GAMES.forEach(function(g,i){
+    var s=0;g.keys.forEach(function(k){s+=state.best[k]||0});
+    h+='<button class="gcard" style="background:linear-gradient(135deg,'+g.color+','+g.color+'cc)" data-i="'+i+'"><span class="ic">'+g.icon+'</span><b>'+g.name+'</b><small>'+g.desc+'</small><span class="st">⭐ '+s+' / '+g.keys.length*3+'</span></button>';
+  });
+  h+='</div>';
+  view(h);
+  $$('.gcard').forEach(function(b){b.onclick=function(){GAMES[+b.dataset.i].go()}});
+  updateBar();
+}
+
+/* ---------- MEMORY ---------- */
+function memory(){
+  var pairs=shuffle(MEM).slice(0,8);
+  var cards=[];pairs.forEach(function(p,i){cards.push({id:i,t:p[0]});cards.push({id:i,t:p[1]})});
+  cards=shuffle(cards);
+  var open=[],moves=0,matched=0,lock=false;
+  view('<div class="panel"><h2>🧩 بطاقات الذاكرة</h2><p class="sub">اقلبي بطاقتين: المصطلح وما يناسبه. كلما قلّت المحاولات زادت نجومك!</p><div class="stats"><span>المحاولات: <b id="mv">0</b></span><span>الأزواج: <b id="pp">0</b> / 8</span></div><div class="mgrid" id="mg"></div></div>'+backBtn());
+  cards.forEach(function(c){
+    var el=document.createElement('button');el.className='mcard';
+    el.innerHTML='<span class="face front">❓</span><span class="face back">'+c.t+'</span>';
+    el.onclick=function(){
+      if(lock||el.classList.contains('flip'))return;
+      el.classList.add('flip');open.push({el:el,c:c});beep(500,.08);
+      if(open.length===2){
+        moves++;$('#mv').textContent=moves;
+        var a=open[0],b=open[1];
+        if(a.c.id===b.c.id){
+          a.el.classList.add('done');b.el.classList.add('done');open=[];matched++;$('#pp').textContent=matched;sOk();
+          if(matched===8){setTimeout(function(){
+            var st=moves<=11?3:moves<=16?2:1;
+            finish('mem','انتهت اللعبة!','أنهيتِ اللعبة في '+moves+' محاولة. '+praise(st),st,memory);
+          },700)}
+        }else{
+          lock=true;sBad();
+          setTimeout(function(){a.el.classList.remove('flip');b.el.classList.remove('flip');open=[];lock=false},900);
+        }
+      }
+    };
+    $('#mg').appendChild(el);
+  });
+}
+
+/* ---------- generic MCQ runner ---------- */
+function runMCQ(o){
+  var items=shuffle(o.items).slice(0,o.count||o.items.length);
+  var i=0,score=0;
+  function show(){
+    var it=items[i];
+    var opts=it.o.map(function(t,ix){return {t:t,ok:ix===it.a}});
+    if(o.shuffleOpts!==false)opts=shuffle(opts);
+    var h='<div class="panel"><h2>'+o.icon+' '+o.title+'</h2><div class="stats"><span>السؤال '+(i+1)+' / '+items.length+'</span><span>النقاط: '+score+'</span></div><div class="pbar"><i style="width:'+(i/items.length*100)+'%"></i></div>'+
+      '<div class="qtext">'+(it.s?'<span class="skill">'+it.s+'</span><br>':'')+it.q+'</div><div class="opts">';
+    opts.forEach(function(x){h+='<button class="opt" data-ok="'+(x.ok?1:0)+'">'+x.t+'</button>'});
+    h+='</div><div id="fb"></div><div class="row" id="nx"></div></div>'+backBtn();
+    view(h);
+    $$('.opt').forEach(function(b){
+      b.onclick=function(){
+        var ok=b.dataset.ok==='1';
+        $$('.opt').forEach(function(x){x.disabled=true;if(x.dataset.ok==='1')x.classList.add('good')});
+        if(ok){score++;sOk();b.classList.add('good')}else{b.classList.add('bad');sBad()}
+        var why=it.w?(' — '+it.w):'';
+        $('#fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'✅ إجابة صحيحة!':'❌ ليس تمامًا. الإجابة الصحيحة مظللة بالأخضر')+why+'</div>';
+        var last=i===items.length-1;
+        $('#nx').innerHTML='<button class="btn warn" id="nb">'+(last?'🏁 النتيجة':'التالي ⬅️')+'</button>';
+        $('#nb').onclick=function(){
+          if(last){var st=starsByAcc(pct(score,items.length));finish(o.key,o.title,'أجبتِ '+score+' من '+items.length+'. '+praise(st),st,o.replay)}
+          else{i++;show()}
+        };
+      };
+    });
+  }
+  show();
+}
+function quiz(){runMCQ({key:'quiz',title:'تحدي الأسئلة',icon:'🏆',items:QUIZ,count:10,replay:quiz})}
+function think(){runMCQ({key:'think',title:'تحدي التفكير',icon:'🧠',items:THINK,count:10,replay:think})}
+function tf(){
+  var items=TF.map(function(t){return {q:t[0],o:['صح ✅','خطأ ❌'],a:t[1]?0:1,w:t[2]}});
+  runMCQ({key:'tf',title:'صح أم خطأ؟',icon:'✅',items:items,count:12,shuffleOpts:false,replay:tf});
+}
+function riddle(){runMCQ({key:'rid',title:'من أنا؟',icon:'🕵️',items:RID,count:8,replay:riddle})}
+
+/* ---------- CLASSIFY ---------- */
+function clsMenu(){
+  var h='<div class="panel"><h2>🗂️ لعبة التصنيف</h2><p class="sub">اختاري مجموعة وصنّفي كل بطاقة في مكانها الصحيح</p><div class="grid">';
+  CLS.forEach(function(c,i){h+='<button class="gcard" style="background:linear-gradient(135deg,#e0457b,#f08a1c)" data-i="'+i+'"><span class="ic">'+c.icon+'</span><b>'+c.name+'</b><span class="st">'+starsOf(c.id)+'</span></button>'});
+  h+='</div></div>'+backBtn();view(h);
+  $$('.gcard').forEach(function(b){b.onclick=function(){clsPlay(CLS[+b.dataset.i])}});
+}
+function clsPlay(set){
+  var items=shuffle(set.items),i=0,score=0;
+  function show(){
+    var it=items[i];
+    var h='<div class="panel"><h2>'+set.icon+' '+set.name+'</h2><div class="stats"><span>البطاقة '+(i+1)+' / '+items.length+'</span><span>النقاط: '+score+'</span></div><div class="pbar"><i style="width:'+(i/items.length*100)+'%"></i></div><div class="item">'+it[0]+'</div><div class="cats">';
+    set.cats.forEach(function(c,ix){h+='<button class="cat" style="background:'+c[1]+'" data-c="'+ix+'">'+c[0]+'</button>'});
+    h+='</div><div id="fb"></div><div class="row" id="nx"></div></div>'+backBtn();
+    view(h);
+    $$('.cat').forEach(function(b){
+      b.onclick=function(){
+        var ok=+b.dataset.c===it[1];
+        $$('.cat').forEach(function(x){x.disabled=true;x.style.opacity=(+x.dataset.c===it[1])?1:.4});
+        if(ok){score++;sOk()}else sBad();
+        var why=it[2]?(' — '+it[2]):'';
+        $('#fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'">'+(ok?'✅ أحسنتِ!':'❌ الصحيح: '+set.cats[it[1]][0])+why+'</div>';
+        var last=i===items.length-1;
+        $('#nx').innerHTML='<button class="btn warn" id="nb">'+(last?'🏁 النتيجة':'التالي ⬅️')+'</button>';
+        $('#nb').onclick=function(){
+          if(last){var st=starsByAcc(pct(score,items.length));finish(set.id,set.name,'أصبتِ '+score+' من '+items.length+'. '+praise(st),st,function(){clsPlay(set)})}
+          else{i++;show()}
+        };
+      };
+    });
+  }
+  show();
+}
+
+/* ---------- ORDER ---------- */
+function ordMenu(){
+  var h='<div class="panel"><h2>🔢 رتّبيها</h2><p class="sub">اختاري لعبة الترتيب</p><div class="grid">';
+  ORD.forEach(function(c,i){h+='<button class="gcard" style="background:linear-gradient(135deg,#0b9d92,#2f7de1)" data-i="'+i+'"><span class="ic">'+c.icon+'</span><b>'+c.name+'</b><small>'+c.sub+'</small><span class="st">'+starsOf(c.id)+'</span></button>'});
+  h+='</div></div>'+backBtn();view(h);
+  $$('.gcard').forEach(function(b){b.onclick=function(){ordPlay(ORD[+b.dataset.i])}});
+}
+function ordPlay(set){
+  var n=set.items.length,tries=0;
+  var bank=shuffle(set.items.map(function(t,i){return {t:t,i:i}})),ans=[];
+  function draw(msg,res){
+    var h='<div class="panel"><h2>'+set.icon+' '+set.name+'</h2><p class="sub">'+set.sub+' — اضغطي على العبارة لنقلها، واضغطي عليها مرة أخرى للتراجع.</p><div class="stats"><span>المحاولات: '+tries+'</span></div><div class="slots">';
+    for(var k=0;k<n;k++){
+      var a=ans[k];
+      h+='<div class="slot"><span class="n">'+(k+1)+'</span>'+(a?'<button class="chip'+(res?(a.i===k?' right':' wrong'):'')+'" data-a="'+k+'">'+a.t+'</button>':'')+'</div>';
+    }
+    h+='</div><div class="bank">';
+    bank.forEach(function(b,ix){h+='<button class="chip" data-b="'+ix+'">'+b.t+'</button>'});
+    h+='</div>'+(msg?'<div class="fb '+(res==='win'?'ok':'no')+'">'+msg+'</div>':'')+
+       '<div class="row"><button class="btn warn" id="chk" '+(bank.length?'disabled':'')+'>✔️ تحققي</button><button class="btn" id="rst">↩️ إعادة</button></div></div>'+backBtn();
+    view(h);
+    $$('[data-b]').forEach(function(b){b.onclick=function(){ans.push(bank.splice(+b.dataset.b,1)[0]);beep(520,.07);draw()}});
+    $$('[data-a]').forEach(function(b){b.onclick=function(){var k=+b.dataset.a;var rem=ans.splice(k);bank=bank.concat(rem.slice(0,1));ans=ans.concat([]);bank=bank.concat(rem.slice(1));draw()}});
+    $('#rst').onclick=function(){bank=shuffle(set.items.map(function(t,i){return {t:t,i:i}}));ans=[];draw()};
+    $('#chk').onclick=function(){
+      tries++;
+      var wrong=ans.filter(function(a,k){return a.i!==k}).length;
+      if(!wrong){var st=tries===1?3:tries===2?2:1;finish(set.id,set.name,'رتّبتِ كل العناصر بشكل صحيح بعد '+tries+' محاولة. '+praise(st),st,function(){ordPlay(set)})}
+      else{sBad();draw('❌ هناك '+wrong+' عنصر في غير مكانه (الأحمر). غيّري الترتيب وحاولي من جديد.',true)}
+    };
+  }
+  draw();
+}
+
+/* ---------- MATCH ---------- */
+function matMenu(){
+  var h='<div class="panel"><h2>🔗 وصّلي</h2><p class="sub">اختاري لعبة التوصيل</p><div class="grid">';
+  MAT.forEach(function(c,i){h+='<button class="gcard" style="background:linear-gradient(135deg,#c9a000,#f08a1c)" data-i="'+i+'"><span class="ic">'+c.icon+'</span><b>'+c.name+'</b><small>'+c.sub+'</small><span class="st">'+starsOf(c.id)+'</span></button>'});
+  h+='</div></div>'+backBtn();view(h);
+  $$('.gcard').forEach(function(b){b.onclick=function(){matPlay(MAT[+b.dataset.i])}});
+}
+function matPlay(set){
+  var pairs=shuffle(set.pairs).slice(0,6);
+  var left=shuffle(pairs.map(function(p,i){return {t:p[0],i:i}}));
+  var right=shuffle(pairs.map(function(p,i){return {t:p[1],i:i}}));
+  var sel=null,miss=0,done=0;
+  var h='<div class="panel"><h2>'+set.icon+' '+set.name+'</h2><p class="sub">'+set.sub+': اضغطي على عنصر من اليمين ثم ما يناسبه من اليسار.</p><div class="stats"><span>الأخطاء: <b id="ms">0</b></span><span>الأزواج: <b id="dn">0</b> / '+pairs.length+'</span></div><div class="mt"><div class="col" id="cl"></div><div class="col" id="cr"></div></div></div>'+backBtn();
+  view(h);
+  function mk(list,col,side){
+    list.forEach(function(x){
+      var b=document.createElement('button');b.className='mb'+(side==='r'?' right':'');b.innerHTML=(/^[A-Za-z]/.test(x.t)||x.t.indexOf('→')>-1||x.t.indexOf('←')>-1)?L(x.t):x.t;
+      b.onclick=function(){
+        if(b.classList.contains('ok'))return;
+        if(!sel){sel={b:b,x:x,side:side};b.classList.add('sel');beep(500,.06);return}
+        if(sel.b===b){b.classList.remove('sel');sel=null;return}
+        if(sel.side===side){sel.b.classList.remove('sel');sel={b:b,x:x,side:side};b.classList.add('sel');return}
+        if(sel.x.i===x.i){
+          sel.b.classList.remove('sel');sel.b.classList.add('ok');b.classList.add('ok');sel=null;done++;$('#dn').textContent=done;sOk();
+          if(done===pairs.length){setTimeout(function(){var st=miss===0?3:miss<=2?2:1;finish(set.id,set.name,'أنهيتِ التوصيل بـ '+miss+' أخطاء. '+praise(st),st,function(){matPlay(set)})},700)}
+        }else{
+          miss++;$('#ms').textContent=miss;sBad();var o=sel.b;o.classList.remove('sel');o.classList.add('err');b.classList.add('err');
+          setTimeout(function(){o.classList.remove('err');b.classList.remove('err')},500);sel=null;
+        }
+      };
+      $(col).appendChild(b);
+    });
+  }
+  mk(left,'#cl','l');mk(right,'#cr','r');
+}
+
+/* ---------- init ---------- */
+$('#snd').onclick=function(){state.sound=!state.sound;this.textContent=state.sound?'🔊':'🔇'};
+home();
+</script>
+</body>
+</html>
